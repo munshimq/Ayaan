@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayaan Hairdressers - Premium Barbers Green Lane</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f1f5f9; /* Slate 100 */
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom animated barber pole background */
+        @keyframes barberpole {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+        .barber-pole-animate {
+            background: repeating-linear-gradient(
+                -45deg,
+                #dc2626,  /* Red */
+                #dc2626 15px,
+                #ffffff 15px,
+                #ffffff 30px,
+                #2563eb 30px,
+                #2563eb 45px,
+                #ffffff 45px,
+                #ffffff 60px
+            );
+            background-size: 200% 200%;
+            animation: barberpole 6s linear infinite;
+        }
+        /* Glassmorphism effects */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Hide scrollbars but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-900 overflow-x-hidden">
+
+    
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 w-full bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo (With Secret Admin Click Handler) -->
+            <div onclick="handleLogoClick()" class="flex items-center gap-3 group cursor-pointer select-none">
+                <div class="w-4 h-10 barber-pole-animate rounded-full border border-slate-700 shadow-lg shadow-amber-500/10"></div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-amber-400 transition-colors">
+                        AYAAN <span class="text-amber-500 font-light">HAIRDRESSERS</span>
+                    </h1>
+                    <p class="text-xs text-slate-400 tracking-wider">GREEN LANE • RM8</p>
+                </div>
+            </div>
+
+            <!-- Navigation Actions -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <a href="tel:07405394891" class="flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors bg-slate-900 border border-slate-800 py-2.5 px-4 rounded-lg">
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    <span class="hidden sm:inline">07405 394891</span>
+                    <span class="sm:hidden">Call</span>
+                </a>
+                <button onclick="switchTab('booking')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold py-2.5 px-5 rounded-lg shadow-lg shadow-amber-500/20 active:scale-95 transition-all">
+                    Book Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Container -->
+    <main class="flex-grow">
+        
+        <!-- Tab: Home -->
+        <section id="tab-home" class="view-tab py-6 sm:py-12">
+            <!-- Hero Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-widest rounded-full border border-amber-500/20">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                        Accepting Bookings & Walk-ins
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white serif-title leading-none">
+                        Sharp Cuts. <br><span class="text-amber-400">Timeless Style.</span>
+                    </h1>
+                    <p id="hero-subtitle" class="text-lg text-slate-300 max-w-xl leading-relaxed">
+                        Welcome to Ayaan Hairdressers. Located on Green Lane, Dagenham (RM8). We specialize in precision haircuts, custom skin fades, beard sculpting, and classical hot towel treatments.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="switchTab('booking')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3.5 px-6 rounded-xl shadow-xl shadow-amber-500/10 flex items-center gap-2 text-base transition-all active:scale-95">
+                            <span>Schedule Appointment</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </button>
+                        <a href="#services-list" class="border border-slate-700 hover:border-slate-500 py-3.5 px-6 rounded-xl font-medium text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                            View Services & Prices
+                        </a>
+                    </div>
+                </div>
+                <!-- Interactive Shop Card / Visual -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-amber-500 to-red-600 opacity-30 blur-xl"></div>
+                    <div class="relative glass-panel rounded-2xl overflow-hidden p-1">
+                        <img id="shop-hero-img" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" 
+                             alt="Ayaan Hairdressers Shop" 
+                             onerror="this.src='https://placehold.co/800x600/1e293b/f59e0b?text=Ayaan+Hairdressers'"
+                             class="w-full h-72 object-cover rounded-xl shadow-inner">
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-xl text-white">712 Green Lane</h3>
+                                    <p class="text-sm text-slate-400">Dagenham, RM8 1YX</p>
+                                </div>
+                                <span class="bg-slate-900 border border-slate-700 text-amber-500 text-xs font-bold py-1 px-3 rounded-full">Dagenham/Ilford</span>
+                            </div>
+                            <div class="border-t border-slate-800 pt-4 flex justify-between text-sm">
+                                <span class="text-slate-400">Mon - Sun Hours:</span>
+                                <span class="text-white font-semibold" id="shop-hours-preview">10:00 AM - 07:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <div id="services-list" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-800">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight text-white serif-title">Our Services & Price List</h2>
+                    <p class="text-slate-400 mt-2">Book any service individually or combine packages during check-out.</p>
+                </div>
+
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamic services loaded here -->
+                </div>
+            </div>
+
+            <!-- Gallery & About -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-800">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-6">
+                        <h2 class="text-3xl font-bold tracking-tight text-white serif-title">Our Gallery & Barber Vibe</h2>
+                        <p class="text-slate-400 leading-relaxed">
+                            We pride ourselves on attention to detail. Every skin fade is flawless, every beard line is crisp, and our service is unmatched. Have a look at what we offer or drop by Green Lane! No appointment? We also accept walk-ins daily.
+                        </p>
+                        <div class="p-4 bg-slate-950/50 rounded-xl border border-slate-800 flex items-center gap-4">
+                            <div class="p-3 bg-amber-500/10 rounded-lg">
+                                <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Quick Turnaround</h4>
+                                <p class="text-xs text-slate-500">Typical hair cut only takes 15-20 minutes with our master barbers.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Photo Gallery -->
+                    <div class="lg:col-span-7">
+                        <div id="gallery-grid" class="grid grid-cols-2 gap-4">
+                            <!-- Dynamically loaded pictures -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Booking -->
+        <section id="tab-booking" class="view-tab hidden py-6 sm:py-12">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-extrabold text-white serif-title">Book an Appointment</h2>
+                    <p class="text-slate-400 mt-2">Pick your service, date, and time slot below.</p>
+                </div>
+
+                <!-- Booking Steps / Form Wrapper -->
+                <div class="glass-panel rounded-2xl p-6 md:p-8 shadow-xl">
+                    <!-- Progress Tracker -->
+                    <div class="flex items-center justify-between mb-8 pb-6 border-b border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm shadow-md shadow-amber-500/20">1</div>
+                            <span class="text-sm font-semibold text-white">Details & Time</span>
+                        </div>
+                        <div class="h-0.5 bg-slate-800 flex-grow mx-4"></div>
+                        <div class="flex items-center gap-3">
+                            <div id="step2-badge" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 font-bold flex items-center justify-center text-sm border border-slate-700">2</div>
+                            <span class="text-sm font-medium text-slate-400">Confirmation</span>
+                        </div>
+                    </div>
+
+                    <!-- Booking Wizard Grid -->
+                    <div class="space-y-8">
+                        
+                        <!-- 1. Select Service -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider mb-3">1. Select Service</label>
+                            <div id="booking-services-picker" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-60 overflow-y-auto pr-1">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- 2. Select Barber -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider mb-3">2. Choose Barber</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <label class="border border-slate-700 hover:border-slate-500 rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer transition-all bg-slate-950/40 relative">
+                                    <input type="radio" name="booking-barber" value="Any" checked class="absolute top-2 right-2 accent-amber-500">
+                                    <span class="font-bold text-sm text-white">Any Barber</span>
+                                    <span class="text-xs text-slate-500">First Available</span>
+                                </label>
+                                <label class="border border-slate-700 hover:border-slate-500 rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer transition-all bg-slate-950/40 relative">
+                                    <input type="radio" name="booking-barber" value="Ayaan" class="absolute top-2 right-2 accent-amber-500">
+                                    <span class="font-bold text-sm text-white">Ayaan</span>
+                                    <span class="text-xs text-amber-500 font-medium">Master Barber</span>
+                                </label>
+                                <label class="border border-slate-700 hover:border-slate-500 rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer transition-all bg-slate-950/40 relative">
+                                    <input type="radio" name="booking-barber" value="Mo" class="absolute top-2 right-2 accent-amber-500">
+                                    <span class="font-bold text-sm text-white">Mo</span>
+                                    <span class="text-xs text-slate-500">Stylist</span>
+                                </label>
+                                <label class="border border-slate-700 hover:border-slate-500 rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer transition-all bg-slate-950/40 relative">
+                                    <input type="radio" name="booking-barber" value="Sam" class="absolute top-2 right-2 accent-amber-500">
+                                    <span class="font-bold text-sm text-white">Sam</span>
+                                    <span class="text-xs text-slate-500">Junior</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 3. Choose Date & Time -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Custom Interactive Calendar -->
+                            <div>
+                                <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider mb-3">3. Choose Date</label>
+                                <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <button onclick="changeBookingMonth(-1)" type="button" class="text-slate-400 hover:text-white">&larr;</button>
+                                        <span id="calendar-month-label" class="text-sm font-bold text-white"></span>
+                                        <button onclick="changeBookingMonth(1)" type="button" class="text-slate-400 hover:text-white">&rarr;</button>
+                                    </div>
+                                    <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-500 mb-2">
+                                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                                    </div>
+                                    <div id="calendar-days-grid" class="grid grid-cols-7 gap-1 text-center">
+                                        <!-- Days rendered via JS -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Available Time Slots -->
+                            <div>
+                                <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider mb-3">4. Choose Time Slot</label>
+                                <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-4">
+                                    <p id="time-picker-date-preview" class="text-xs text-slate-400 mb-3 font-semibold"></p>
+                                    <div id="booking-time-grid" class="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1">
+                                        <!-- Populated in JS based on appointments -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Client Contact Details -->
+                        <div class="border-t border-slate-800 pt-6">
+                            <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider mb-3">5. Your Details</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1">Full Name *</label>
+                                    <input type="text" id="client-name" required placeholder="Ayaan Ahmed" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 transition-all text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1">Phone Number *</label>
+                                    <input type="tel" id="client-phone" required placeholder="07123 456789" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 transition-all text-sm">
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Special Notes / Requests (Optional)</label>
+                                <textarea id="client-notes" placeholder="e.g. razor sharp skin fade, light scissors trimming..." rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 transition-all text-sm"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Action Submit -->
+                        <button onclick="submitClientBooking()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-4 px-6 rounded-xl shadow-xl shadow-amber-500/10 hover:shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-2 text-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <span>Book Appointment Now</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Access Verification Modal -->
+        <div id="admin-login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm hidden px-4">
+            <div class="glass-panel max-w-sm w-full rounded-2xl overflow-hidden shadow-2xl relative">
+                <!-- Close Button -->
+                <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">&times;</button>
+                <div class="p-6 space-y-4">
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Admin Authentication</h3>
+                        <p class="text-xs text-slate-400 mt-1">Provide passcode/PIN to manage backend operations.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Enter PIN</label>
+                        <input type="password" id="admin-pin-input" placeholder="••••" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 text-center text-xl tracking-widest font-bold text-white focus:outline-none focus:border-amber-500">
+                        <p class="text-[10px] text-slate-500 mt-2 text-center">Contact shop owner if you forgot your credentials</p>
+                    </div>
+                    <button onclick="verifyAdminPIN()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 px-4 rounded-xl shadow-lg transition-all">
+                        Unlock Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Admin Panel -->
+        <section id="tab-admin" class="view-tab hidden py-6 sm:py-12 bg-slate-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Admin Hub Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-slate-800 mb-8">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ayaan Hairdressers Administrative Panel</span>
+                        </div>
+                        <h2 class="text-3xl font-bold tracking-tight text-white serif-title mt-1">Shop Dashboard</h2>
+                    </div>
+                    <!-- Action Row -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openManualBookingModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 shadow-lg shadow-amber-500/10">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            <span>Add Booking Manually</span>
+                        </button>
+                        <button onclick="logoutAdmin()" class="border border-slate-800 hover:border-slate-700 hover:bg-slate-900 py-2 px-4 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all">
+                            Exit Admin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation inside Admin Panel -->
+                <div class="flex border-b border-slate-800 mb-8 overflow-x-auto no-scrollbar">
+                    <button id="admin-tab-btn-calendar" onclick="switchAdminSubTab('calendar')" class="border-b-2 border-amber-500 text-amber-500 px-6 py-3 text-sm font-bold tracking-wider uppercase whitespace-nowrap">
+                        Bookings & Calendar
+                    </button>
+                    <button id="admin-tab-btn-services" onclick="switchAdminSubTab('services')" class="border-b-2 border-transparent text-slate-400 hover:text-white px-6 py-3 text-sm font-bold tracking-wider uppercase whitespace-nowrap">
+                        Edit Services/Prices
+                    </button>
+                    <button id="admin-tab-btn-content" onclick="switchAdminSubTab('content')" class="border-b-2 border-transparent text-slate-400 hover:text-white px-6 py-3 text-sm font-bold tracking-wider uppercase whitespace-nowrap">
+                        Shop Photos & Details
+                    </button>
+                </div>
+
+                <!-- Subtab A: Calendar & Bookings -->
+                <div id="admin-subtab-calendar" class="space-y-6">
+                    <!-- Daily Timeline & Weekly Calendar Panel Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        
+                        <!-- Left Panel: Weekly/Daily Navigation & Filters -->
+                        <div class="lg:col-span-4 space-y-6">
+                            <!-- Quick Calendar Selector -->
+                            <div class="glass-panel rounded-2xl p-6">
+                                <h3 class="font-bold text-white text-lg mb-4 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    <span>Schedule Filter</span>
+                                </h3>
+                                <!-- Calendar Wrapper inside admin -->
+                                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <button onclick="changeAdminMonth(-1)" class="text-slate-400 hover:text-white">&larr;</button>
+                                        <span id="admin-calendar-month-label" class="text-sm font-bold text-white"></span>
+                                        <button onclick="changeAdminMonth(1)" class="text-slate-400 hover:text-white">&rarr;</button>
+                                    </div>
+                                    <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-500 mb-2">
+                                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                                    </div>
+                                    <div id="admin-calendar-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs">
+                                        <!-- Rendered via JS -->
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-4 border-t border-slate-800 flex justify-between items-center">
+                                    <span class="text-xs text-slate-400">Selected Booking Date:</span>
+                                    <span id="admin-selected-date-badge" class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-1 rounded-full"></span>
+                                </div>
+                            </div>
+
+                            <!-- Weekly Breakdown / Statistics Widget -->
+                            <div class="glass-panel rounded-2xl p-6">
+                                <h3 class="font-bold text-white text-base mb-4">Weekly Appointments Overview</h3>
+                                <div id="weekly-overview-container" class="space-y-3">
+                                    <!-- Populated dynamically with booking counts per day -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Day Booking Details Grid & Status Changer -->
+                        <div class="lg:col-span-8 space-y-6">
+                            <!-- Selected Day Bookings Title -->
+                            <div class="glass-panel rounded-2xl p-6">
+                                <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-800">
+                                    <div>
+                                        <h3 class="font-bold text-white text-xl" id="admin-bookings-title">Appointments for Today</h3>
+                                        <p class="text-xs text-slate-400 mt-1">Review, coordinate, or cancel appointments.</p>
+                                    </div>
+                                    <span id="admin-booking-count-badge" class="bg-slate-800 text-slate-300 font-bold px-3 py-1 text-sm rounded-full border border-slate-700">0 Bookings</span>
+                                </div>
+
+                                <!-- Booking Timeline/List container -->
+                                <div id="admin-bookings-timeline-list" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Subtab B: Edit Services -->
+                <div id="admin-subtab-services" class="hidden space-y-6">
+                    <div class="glass-panel rounded-2xl p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h3 class="font-bold text-white text-xl">Service Catalog Management</h3>
+                                <p class="text-xs text-slate-400">Add, adjust, or completely remove hair styling items.</p>
+                            </div>
+                            <button onclick="openAddServiceModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 px-4 rounded-xl text-xs flex items-center gap-2">
+                                + Add New Service
+                            </button>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm text-slate-300">
+                                <thead class="text-xs font-bold uppercase tracking-wider bg-slate-900 text-slate-400 border-b border-slate-800">
+                                    <tr>
+                                        <th class="p-4 rounded-l-xl">Service Title</th>
+                                        <th class="p-4">Duration</th>
+                                        <th class="p-4">Price (£)</th>
+                                        <th class="p-4 rounded-r-xl text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-services-table-body" class="divide-y divide-slate-800">
+                                    <!-- Loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtab C: Edit Content / Profile -->
+                <div id="admin-subtab-content" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Left Panel: Core Shop details -->
+                        <div class="glass-panel rounded-2xl p-6 space-y-4">
+                            <h3 class="font-bold text-white text-lg border-b border-slate-800 pb-2">Business Information</h3>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 mb-1 uppercase">Hero Subtitle / Description Text</label>
+                                <textarea id="admin-edit-subtitle" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 text-white text-sm focus:outline-none focus:border-amber-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 mb-1 uppercase">Opening Hours Description</label>
+                                <input type="text" id="admin-edit-hours" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 mb-1 uppercase">Hero Image URL</label>
+                                <input type="url" id="admin-edit-hero-img" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                            </div>
+                            <button onclick="saveShopProfileDetails()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 px-4 rounded-xl shadow-lg transition-all text-sm">
+                                Save Profile Changes
+                            </button>
+                        </div>
+
+                        <!-- Right Panel: Manage Gallery Photos -->
+                        <div class="glass-panel rounded-2xl p-6 space-y-4">
+                            <h3 class="font-bold text-white text-lg border-b border-slate-800 pb-2">Photo Gallery Management</h3>
+                            <div class="bg-slate-950/40 p-4 border border-slate-800 rounded-xl space-y-3">
+                                <h4 class="font-bold text-white text-sm">Add New Photo</h4>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase">Image URL (Unsplash/Direct link)</label>
+                                    <input type="url" id="admin-gallery-new-url" placeholder="https://images.unsplash.com/photo-..." class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 text-white text-xs focus:outline-none focus:border-amber-500">
+                                </div>
+                                <button onclick="addGalleryPhoto()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-3 rounded-lg text-xs transition-all">
+                                    Add to Gallery
+                                </button>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h4 class="font-bold text-white text-sm">Current Photos</h4>
+                                <div id="admin-gallery-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                                    <!-- Listed dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Manual Booking Modal Popup -->
+    <div id="manual-booking-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm hidden px-4">
+        <div class="glass-panel max-w-xl w-full rounded-2xl overflow-hidden shadow-2xl relative">
+            <button onclick="closeManualBookingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+            <div class="p-6 md:p-8 space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-white">Add Manual Booking</h3>
+                    <p class="text-xs text-slate-400 mt-1">Directly schedule a telephone client or drop-in walk-in.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Service</label>
+                        <select id="manual-service-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                            <!-- Populated in JS -->
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Date</label>
+                            <input type="date" id="manual-booking-date" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Barber</label>
+                            <select id="manual-booking-barber" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                                <option value="Any">Any Barber</option>
+                                <option value="Ayaan">Ayaan</option>
+                                <option value="Mo">Mo</option>
+                                <option value="Sam">Sam</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Time Slot</label>
+                            <select id="manual-booking-time" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                                <!-- Generated list of slots -->
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Pre-Confirm Booking?</label>
+                            <select id="manual-booking-status" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Customer Name</label>
+                            <input type="text" id="manual-customer-name" placeholder="John Smith" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Customer Phone</label>
+                            <input type="tel" id="manual-customer-phone" placeholder="07999999999" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="saveManualBooking()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3.5 px-4 rounded-xl shadow-lg transition-all text-sm">
+                    Save Booking To Calendar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Service Catalog Edit Modal -->
+    <div id="service-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm hidden px-4">
+        <div class="glass-panel max-w-md w-full rounded-2xl overflow-hidden shadow-2xl relative">
+            <button onclick="closeServiceModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">&times;</button>
+            <div class="p-6 md:p-8 space-y-6">
+                <div>
+                    <h3 id="service-modal-title" class="text-xl font-bold text-white">Add New Service</h3>
+                    <p class="text-xs text-slate-400 mt-1">Set specific treatment parameters.</p>
+                </div>
+
+                <input type="hidden" id="service-modal-id">
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1 uppercase">Service Title *</label>
+                        <input type="text" id="service-modal-name" placeholder="e.g. Skin Fade" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1 uppercase">Price (£) *</label>
+                            <input type="number" id="service-modal-price" placeholder="15" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-1 uppercase">Duration (Minutes)</label>
+                            <input type="number" id="service-modal-duration" placeholder="20" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-white text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="saveServiceItem()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 px-4 rounded-xl shadow-lg transition-all text-sm">
+                    Confirm Service Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 mt-12 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-white font-bold flex items-center gap-2">
+                        <span class="w-2.5 h-6 barber-pole-animate rounded-full border border-slate-700"></span>
+                        Ayaan Hairdressers
+                    </h3>
+                    <p class="text-sm">Premium barbershop servicing Green Lane and surrounding Dagenham/Ilford communities since 2018.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Location</h4>
+                    <p class="text-sm text-slate-300">712 Green Lane,<br>Dagenham, RM8 1YX</p>
+                    <a href="https://maps.google.com/?q=712+Green+Lane+Dagenham+RM8+1YX" target="_blank" class="text-xs text-amber-500 hover:underline mt-2 inline-block">Get Directions</a>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Quick Contact</h4>
+                    <p class="text-sm">Tel: <a href="tel:07405394891" class="text-amber-500 hover:underline">07405 394891</a></p>
+                    <p class="text-xs text-slate-500 mt-2">Appointments have preference, but walk-ins are processed immediately.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Aesthetics</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-slate-900 border border-slate-800 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full">Skin Fades</span>
+                        <span class="bg-slate-900 border border-slate-800 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full">Beard Sculpt</span>
+                        <span class="bg-slate-900 border border-slate-800 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full">Hot Shaves</span>
+                        <span class="bg-slate-900 border border-slate-800 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full">OAP discounts</span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-900 pt-8 mt-8 text-center text-xs text-slate-600 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 Ayaan Hairdressers. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <span class="hover:text-white cursor-pointer">Terms of Service</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase Imports via ES Modules -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, where, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global state and constants
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ayaan-barbers-rm8';
+        let firebaseConfig = null;
+        try {
+            if (typeof __firebase_config !== 'undefined') {
+                firebaseConfig = JSON.parse(__firebase_config);
+            }
+        } catch (e) {
+            console.warn("Could not parse Firebase Config, auto-falling back to LocalStorage system driver.", e);
+        }
+
+        // Database/Storage wrapper module to support dynamic Firebase OR client-side storage gracefully
+        let db = null;
+        let auth = null;
+        let isFirebaseActive = false;
+
+        // Fallback Local Storage databases keys
+        const LOCAL_STORAGE_PREFIX = `ayaan_hairdressers_${appId}_`;
+        const localDB = {
+            get: (collection) => {
+                const data = localStorage.getItem(LOCAL_STORAGE_PREFIX + collection);
+                return data ? JSON.parse(data) : [];
+            },
+            set: (collection, array) => {
+                localStorage.setItem(LOCAL_STORAGE_PREFIX + collection, JSON.stringify(array));
+            }
+        };
+
+        // Standard operational schemas
+        let appServices = [];
+        let appBookings = [];
+        let appShopConfig = {
+            subtitle: "Welcome to Ayaan Hairdressers. Located on Green Lane, Dagenham (RM8). We specialize in precision haircuts, custom skin fades, beard sculpting, and classical hot towel treatments.",
+            hours: "10:00 AM - 07:00 PM",
+            heroImg: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+                "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1605497746444-051f4798a760?auto=format&fit=crop&w=600&q=80"
+            ]
+        };
+
+        // UI Navigation State
+        let currentTab = 'home';
+        let isAdminLoggedIn = false;
+        
+        // Custom Calendar parameters (Customer Panel)
+        let bookingSelectedDate = new Date(); // Defaults to today
+        let bookingSelectedMonth = bookingSelectedDate.getMonth();
+        let bookingSelectedYear = bookingSelectedDate.getFullYear();
+        let currentSelectedTimeSlot = null;
+        let currentSelectedServiceId = null;
+
+        // Custom Calendar parameters (Admin Panel)
+        let adminSelectedDate = new Date();
+        let adminSelectedMonth = adminSelectedDate.getMonth();
+        let adminSelectedYear = adminSelectedDate.getFullYear();
+
+        // Logo Hidden Click Tracking
+        let logoClickCounter = 0;
+        let logoLastClickTime = 0;
+
+        // ----------------- FIRESTORE AND FALLBACK DATABASE INITIALIZATION -----------------
+        async function initStorageEngine() {
+            if (firebaseConfig) {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    // Authentication
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    
+                    isFirebaseActive = true;
+                    showToast("Connected to Cloud Database successfully", "success");
+                } catch (e) {
+                    console.error("Firebase init failed. Gracefully falling back to LocalStorage mode.", e);
+                    isFirebaseActive = false;
+                }
+            } else {
+                console.log("No Firebase configuration present. Operating in LocalStorage Database mode.");
+                isFirebaseActive = false;
+            }
+
+            // Seed Local Storage / Default values if databases are empty
+            seedInitialData();
+            
+            // Sync current state
+            await loadAllData();
+
+            // Run check for URL secret entry triggers
+            checkSecretAccessParameters();
+        }
+
+        // Secret access parsing rules
+        function checkSecretAccessParameters() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hash = window.location.hash;
+
+            if (urlParams.get('portal') === 'secure' || hash === '#admin') {
+                openAdminModal();
+                // Clear query strings and hash immediately to cover tracks
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+
+        // Logo click handler (5-tap trigger)
+        window.handleLogoClick = function() {
+            // Navigate home as expected
+            switchTab('home');
+
+            const now = Date.now();
+            if (now - logoLastClickTime > 3000) {
+                logoClickCounter = 0; // reset if 3 seconds delay has elapsed
+            }
+
+            logoClickCounter++;
+            logoLastClickTime = now;
+
+            if (logoClickCounter >= 5) {
+                logoClickCounter = 0;
+                openAdminModal();
+            }
+        }
+
+        function seedInitialData() {
+            // Seed local storage mock databases if they do not exist
+            if (!localStorage.getItem(LOCAL_STORAGE_PREFIX + 'services')) {
+                const defaultServices = [
+                    { id: 'srv-1', name: "Standard Men's Haircut", duration: 15, price: 15 },
+                    { id: 'srv-2', name: "Custom Skin Fade", duration: 15, price: 15 },
+                    { id: 'srv-3', name: "Premium Hair & Beard Cut", duration: 30, price: 25 },
+                    { id: 'srv-4', name: "Children's Cuts", duration: 15, price: 10 },
+                    { id: 'srv-5', name: "OAP Discount Trim", duration: 15, price: 10 },
+                    { id: 'srv-6', name: "Beard Shave / Styling", duration: 15, price: 8 }
+                ];
+                localDB.set('services', defaultServices);
+            }
+            if (!localStorage.getItem(LOCAL_STORAGE_PREFIX + 'shop_config')) {
+                localDB.set('shop_config', appShopConfig);
+            }
+            if (!localStorage.getItem(LOCAL_STORAGE_PREFIX + 'bookings')) {
+                const todayStr = getYYYYMMDD(new Date());
+                const defaultBookings = [
+                    { id: 'b-1', customerName: "Aaron Fletcher", customerPhone: "07511112222", serviceId: "srv-2", serviceName: "Custom Skin Fade", date: todayStr, time: "11:30 AM", barber: "Ayaan", status: "Confirmed", timestamp: Date.now() },
+                    { id: 'b-2', customerName: "Marcus Rashford", customerPhone: "07422223333", serviceId: "srv-3", serviceName: "Premium Hair & Beard Cut", date: todayStr, time: "14:00 PM", barber: "Mo", status: "Pending", timestamp: Date.now() + 1000 }
+                ];
+                localDB.set('bookings', defaultBookings);
+            }
+        }
+
+        async function loadAllData() {
+            if (isFirebaseActive) {
+                try {
+                    // Load Services from Cloud
+                    const servicesColRef = collection(db, 'artifacts', appId, 'public', 'data', 'services');
+                    const servicesSnapshot = await getDocs(servicesColRef);
+                    
+                    if (servicesSnapshot.empty) {
+                        // Seed cloud collection from default database
+                        const localServices = localDB.get('services');
+                        for (let s of localServices) {
+                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'services', s.id), s);
+                        }
+                        appServices = localServices;
+                    } else {
+                        appServices = servicesSnapshot.docs.map(doc => doc.data());
+                    }
+
+                    // Load Shop Config
+                    const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'shop_config');
+                    const configSnap = await getDoc(configDocRef);
+                    if (configSnap.exists()) {
+                        appShopConfig = configSnap.data();
+                    } else {
+                        // Seed configuration
+                        await setDoc(configDocRef, appShopConfig);
+                    }
+
+                    // Load Bookings
+                    const bookingsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+                    
+                    // Hook live listener to bookings
+                    onSnapshot(bookingsColRef, (snapshot) => {
+                        appBookings = snapshot.docs.map(doc => doc.data());
+                        renderCustomerUIPieces();
+                        renderAdminUIPieces();
+                    }, (err) => {
+                        console.error("onSnapshot failed. Re-trying with standard getDocs.", err);
+                    });
+
+                } catch (e) {
+                    console.error("Cloud synchronisation failed. Running offline-first style.", e);
+                    isFirebaseActive = false;
+                    loadLocalDataOnly();
+                }
+            } else {
+                loadLocalDataOnly();
+            }
+
+            renderCustomerUIPieces();
+            renderAdminUIPieces();
+        }
+
+        function loadLocalDataOnly() {
+            appServices = localDB.get('services');
+            appBookings = localDB.get('bookings');
+            appShopConfig = localDB.get('shop_config');
+        }
+
+        // Synchronize helper for setting values (Writing public database items)
+        async function persistCollectionItem(colName, docId, data) {
+            if (isFirebaseActive) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+                    await setDoc(docRef, data);
+                } catch (e) {
+                    console.error(`Firebase persist failed for ${colName}`, e);
+                }
+            }
+            
+            // Backup locally immediately
+            const currentArr = localDB.get(colName).filter(item => item.id !== docId);
+            currentArr.push(data);
+            localDB.set(colName, currentArr);
+        }
+
+        async function removeCollectionItem(colName, docId) {
+            if (isFirebaseActive) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+                    await deleteDoc(docRef);
+                } catch (e) {
+                    console.error(`Firebase removal failed for ${colName}`, e);
+                }
+            }
+            const currentArr = localDB.get(colName).filter(item => item.id !== docId);
+            localDB.set(colName, currentArr);
+        }
+
+        async function saveSettings(data) {
+            if (isFirebaseActive) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'shop_config');
+                    await setDoc(docRef, data);
+                } catch (e) {
+                    console.error("Firebase settings persist failed", e);
+                }
+            }
+            localDB.set('shop_config', data);
+        }
+
+        // ----------------- DATE / CALENDAR GENERAL HELPERS -----------------
+        function getYYYYMMDD(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        const MONTH_NAMES = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        // Generate day objects for any month/year
+        function getDaysInMonth(month, year) {
+            const date = new Date(year, month, 1);
+            const days = [];
+            
+            // Pad previous month's days to align calendar grid
+            const startDay = date.getDay(); // 0 is Sunday
+            for (let i = 0; i < startDay; i++) {
+                days.push({ dayNum: null, dateObj: null, currentMonth: false });
+            }
+
+            while (date.getMonth() === month) {
+                days.push({
+                    dayNum: date.getDate(),
+                    dateObj: new Date(date),
+                    currentMonth: true
+                });
+                date.setDate(date.getDate() + 1);
+            }
+            return days;
+        }
+
+        // Define operating daily 30-minute time slots (10:00 AM to 7:00 PM)
+        const MASTER_TIME_SLOTS = [
+            "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM",
+            "12:30 PM", "13:00 PM", "13:30 PM", "14:00 PM", "14:30 PM",
+            "15:00 PM", "15:30 PM", "16:00 PM", "16:30 PM", "17:00 PM",
+            "17:30 PM", "18:00 PM", "18:30 PM"
+        ];
+
+        // ----------------- CUSTOMER RESERVATIONS AND CALENDAR -----------------
+        function renderCustomerUIPieces() {
+            // Render basic details
+            document.getElementById('shop-hours-preview').innerText = appShopConfig.hours || "10:00 AM - 07:00 PM";
+            document.getElementById('hero-subtitle').innerText = appShopConfig.subtitle || "";
+            if (appShopConfig.heroImg) {
+                document.getElementById('shop-hero-img').src = appShopConfig.heroImg;
+            }
+
+            // Services Grid rendering
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = '';
+            
+            appServices.sort((a,b) => (a.price - b.price)).forEach(s => {
+                grid.innerHTML += `
+                    <div class="glass-panel rounded-xl p-6 flex flex-col justify-between hover:border-amber-500/40 transition-all group">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-white text-lg group-hover:text-amber-400 transition-colors">${escapeHtml(s.name)}</h3>
+                                <span class="text-amber-500 font-extrabold text-xl whitespace-nowrap">£${parseFloat(s.price).toFixed(2)}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Duration: ${s.duration || 15} minutes</span>
+                            </p>
+                        </div>
+                        <button onclick="bookServiceDirectly('${s.id}')" class="mt-6 w-full py-2.5 px-4 bg-slate-900 group-hover:bg-amber-500 hover:bg-amber-400 group-hover:text-slate-950 text-amber-500 border border-slate-800 group-hover:border-transparent rounded-lg text-xs font-bold uppercase tracking-wider transition-all">
+                            Book Appointment
+                        </button>
+                    </div>
+                `;
+            });
+
+            // Populate Gallery Pictures
+            const galleryGrid = document.getElementById('gallery-grid');
+            galleryGrid.innerHTML = '';
+            
+            const list = appShopConfig.gallery || [];
+            list.forEach((imgUrl, i) => {
+                let positionClass = (i === 0) ? 'col-span-2 h-44' : 'h-32';
+                galleryGrid.innerHTML += `
+                    <div class="${positionClass} rounded-xl overflow-hidden relative group">
+                        <img src="${imgUrl}" alt="Barber style ${i+1}" 
+                             onerror="this.src='https://placehold.co/400x300/1e293b/a1a1aa?text=Style+Art'" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300">
+                    </div>
+                `;
+            });
+
+            // Render selectors on Booking Form page
+            renderBookingServicesPicker();
+            renderCustomerBookingCalendar();
+            renderTimeSlots();
+        }
+
+        function renderBookingServicesPicker() {
+            const container = document.getElementById('booking-services-picker');
+            container.innerHTML = '';
+            
+            appServices.forEach(s => {
+                const isChecked = currentSelectedServiceId === s.id ? 'checked' : '';
+                const activeBorderClass = currentSelectedServiceId === s.id ? 'border-amber-500 bg-amber-500/10' : 'border-slate-800 bg-slate-950/40';
+                
+                container.innerHTML += `
+                    <label onclick="selectBookingService('${s.id}')" class="border ${activeBorderClass} rounded-xl p-3 flex justify-between items-center cursor-pointer hover:border-slate-500 transition-all">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="booking-service" value="${s.id}" ${isChecked} class="accent-amber-500">
+                            <div>
+                                <p class="font-bold text-sm text-white">${escapeHtml(s.name)}</p>
+                                <p class="text-xs text-slate-500">${s.duration} mins</p>
+                            </div>
+                        </div>
+                        <span class="text-amber-500 font-bold text-sm">£${parseFloat(s.price).toFixed(2)}</span>
+                    </label>
+                `;
+            });
+        }
+
+        function bookServiceDirectly(serviceId) {
+            currentSelectedServiceId = serviceId;
+            switchTab('booking');
+            renderBookingServicesPicker();
+        }
+
+        function selectBookingService(serviceId) {
+            currentSelectedServiceId = serviceId;
+            renderBookingServicesPicker();
+            renderTimeSlots(); // recalculate conflicts if duration changes
+        }
+
+        // Render customer visual grid calendar
+        function renderCustomerBookingCalendar() {
+            const label = document.getElementById('calendar-month-label');
+            label.innerText = `${MONTH_NAMES[bookingSelectedMonth]} ${bookingSelectedYear}`;
+
+            const grid = document.getElementById('calendar-days-grid');
+            grid.innerHTML = '';
+
+            const days = getDaysInMonth(bookingSelectedMonth, bookingSelectedYear);
+            const todayStr = getYYYYMMDD(new Date());
+
+            days.forEach(d => {
+                if (!d.dayNum) {
+                    grid.innerHTML += `<div class="p-2"></div>`;
+                    return;
+                }
+
+                const dayStr = getYYYYMMDD(d.dateObj);
+                const isPast = dayStr < todayStr;
+                const isSelected = getYYYYMMDD(bookingSelectedDate) === dayStr;
+                
+                let btnStyle = "text-slate-400 hover:bg-slate-800 hover:text-white";
+                let disabledAttr = "";
+
+                if (isPast) {
+                    btnStyle = "text-slate-600 cursor-not-allowed opacity-30";
+                    disabledAttr = "disabled";
+                } else if (isSelected) {
+                    btnStyle = "bg-amber-500 text-slate-950 font-bold shadow-md shadow-amber-500/20";
+                }
+
+                grid.innerHTML += `
+                    <button type="button" onclick="selectBookingDate('${dayStr}')" ${disabledAttr} 
+                            class="p-2 text-xs rounded-lg transition-all ${btnStyle}">
+                        ${d.dayNum}
+                    </button>
+                `;
+            });
+
+            document.getElementById('time-picker-date-preview').innerText = `Slots for: ${bookingSelectedDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' })}`;
+        }
+
+        function changeBookingMonth(dir) {
+            bookingSelectedMonth += dir;
+            if (bookingSelectedMonth < 0) {
+                bookingSelectedMonth = 11;
+                bookingSelectedYear--;
+            } else if (bookingSelectedMonth > 11) {
+                bookingSelectedMonth = 0;
+                bookingSelectedYear++;
+            }
+            renderCustomerBookingCalendar();
+        }
+
+        function selectBookingDate(dateStr) {
+            bookingSelectedDate = new Date(dateStr);
+            renderCustomerBookingCalendar();
+            renderTimeSlots();
+        }
+
+        // Time slot allocation algorithm: Checks booked slots on date.
+        // We allow up to 2 concurrent bookings per slot (as shop has at least 2 barbers active!).
+        function renderTimeSlots() {
+            const container = document.getElementById('booking-time-grid');
+            container.innerHTML = '';
+
+            const dateStr = getYYYYMMDD(bookingSelectedDate);
+            
+            // Group active appointments for this date
+            const existingBookings = appBookings.filter(b => b.date === dateStr && b.status !== 'Cancelled' && b.status !== 'No Show');
+
+            // Find current time if selected date is today, to avoid booking in the past
+            const todayStr = getYYYYMMDD(new Date());
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMin = now.getMinutes();
+
+            MASTER_TIME_SLOTS.forEach(slot => {
+                // Determine if slot is in the past for today's date
+                let isTimePast = false;
+                if (dateStr === todayStr) {
+                    const [hourStr, minAndAmPm] = slot.split(':');
+                    let slotHour = parseInt(hourStr);
+                    const slotMin = parseInt(minAndAmPm.substring(0, 2));
+                    const isPm = minAndAmPm.includes('PM');
+                    if (isPm && slotHour !== 12) slotHour += 12;
+                    if (!isPm && slotHour === 12) slotHour = 0;
+
+                    if (slotHour < currentHour || (slotHour === currentHour && slotMin <= currentMin)) {
+                        isTimePast = true;
+                    }
+                }
+
+                // Check conflict: maximum 2 bookings allowed for "Any" or overlapping barbers
+                const activeBookingsOnSlot = existingBookings.filter(b => b.time === slot);
+                const isConflict = activeBookingsOnSlot.length >= 2; 
+
+                const isSelected = currentSelectedTimeSlot === slot;
+                
+                let btnClass = "border border-slate-800 bg-slate-950/40 text-slate-300 hover:border-amber-500/50";
+                let disabledAttr = "";
+                let labelText = "Available";
+
+                if (isTimePast) {
+                    btnClass = "border-slate-950 bg-slate-950/20 text-slate-600 cursor-not-allowed opacity-30";
+                    disabledAttr = "disabled";
+                    labelText = "Past";
+                } else if (isConflict) {
+                    btnClass = "border-red-950 bg-red-950/10 text-red-500 cursor-not-allowed";
+                    disabledAttr = "disabled";
+                    labelText = "Fully Booked";
+                } else if (isSelected) {
+                    btnClass = "border-amber-500 bg-amber-500 text-slate-950 font-bold shadow-md shadow-amber-500/10";
+                } else if (activeBookingsOnSlot.length === 1) {
+                    // One slot already occupied
+                    btnClass = "border-orange-500/30 bg-orange-500/5 text-orange-400 hover:border-orange-500";
+                    labelText = "1 Spot Left";
+                }
+
+                container.innerHTML += `
+                    <button type="button" onclick="selectTimeSlot('${slot}')" ${disabledAttr} 
+                            class="p-2.5 rounded-lg text-xs font-semibold flex flex-col items-center justify-center transition-all ${btnClass}">
+                        <span class="text-sm">${slot}</span>
+                        <span class="text-[9px] opacity-80 mt-0.5">${labelText}</span>
+                    </button>
+                `;
+            });
+        }
+
+        window.selectTimeSlot = function(slot) {
+            currentSelectedTimeSlot = slot;
+            renderTimeSlots();
+        }
+
+        // Submit client appointment reservation to db
+        window.submitClientBooking = async function() {
+            if (!currentSelectedServiceId) {
+                showToast("Please choose a haircut styling service.", "error");
+                return;
+            }
+            if (!currentSelectedTimeSlot) {
+                showToast("Please select a convenient time slot.", "error");
+                return;
+            }
+
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const notes = document.getElementById('client-notes').value.trim();
+            const selectedBarber = document.querySelector('input[name="booking-barber"]:checked').value;
+
+            if (!name || !phone) {
+                showToast("Please provide your name and mobile number to confirm.", "error");
+                return;
+            }
+
+            const serviceObj = appServices.find(s => s.id === currentSelectedServiceId);
+            const bookingId = 'b-' + Math.random().toString(36).substring(2, 9);
+            const dateStr = getYYYYMMDD(bookingSelectedDate);
+
+            const bookingData = {
+                id: bookingId,
+                customerName: name,
+                customerPhone: phone,
+                serviceId: currentSelectedServiceId,
+                serviceName: serviceObj.name,
+                date: dateStr,
+                time: currentSelectedTimeSlot,
+                barber: selectedBarber,
+                notes: notes,
+                status: "Pending", // Client bookings are marked pending till admin approves/confirms
+                timestamp: Date.now()
+            };
+
+            // Save to DB
+            await persistCollectionItem('bookings', bookingId, bookingData);
+            
+            // Clean values
+            document.getElementById('client-name').value = '';
+            document.getElementById('client-phone').value = '';
+            document.getElementById('client-notes').value = '';
+            currentSelectedTimeSlot = null;
+
+            // Display Visual Confirmation Modal
+            showBookingConfirmationModal(bookingData);
+            
+            // Reload local views
+            await loadAllData();
+        }
+
+        function showBookingConfirmationModal(booking) {
+            const dateLabel = new Date(booking.date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+            
+            // Overwrite wizard area with a gorgeous success screen
+            const wizard = document.getElementById('tab-booking');
+            wizard.innerHTML = `
+                <div class="max-w-xl mx-auto px-4 py-8">
+                    <div class="glass-panel rounded-2xl p-8 border border-green-500/30 text-center space-y-6 shadow-2xl">
+                        <div class="w-16 h-16 rounded-full bg-green-500/10 text-green-400 flex items-center justify-center mx-auto shadow-inner">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-2xl font-black text-white serif-title">Booking Received!</h3>
+                            <p class="text-sm text-slate-400">Your appointment request with Ayaan Hairdressers is logged.</p>
+                        </div>
+
+                        <!-- Ticket -->
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-left space-y-4">
+                            <div class="flex justify-between border-b border-slate-800 pb-3">
+                                <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Appointment Reference</span>
+                                <span class="text-xs font-bold text-amber-400">${booking.id.toUpperCase()}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <p class="text-xs text-slate-500">Service</p>
+                                    <p class="font-bold text-white mt-0.5">${escapeHtml(booking.serviceName)}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Stylist/Barber</p>
+                                    <p class="font-bold text-white mt-0.5">${booking.barber}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Date</p>
+                                    <p class="font-bold text-white mt-0.5">${dateLabel}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Scheduled Time</p>
+                                    <p class="font-bold text-amber-500 mt-0.5 text-base font-extrabold">${booking.time}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            A confirmation SMS or notification will be sent shortly. Please arrive 5 minutes before your scheduled appointment. Thank you for choosing Ayaan Hairdressers!
+                        </p>
+
+                        <button onclick="window.location.reload()" class="w-full bg-slate-900 border border-slate-800 text-white font-bold py-3 px-4 rounded-xl hover:bg-slate-800 transition-all text-sm">
+                            Return to Homepage
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ----------------- ADMIN SUB-TABS AND VIEWS -----------------
+        let adminActiveSubTab = 'calendar';
+
+        window.switchAdminSubTab = function(subtab) {
+            adminActiveSubTab = subtab;
+            
+            // Buttons
+            document.getElementById('admin-tab-btn-calendar').className = subtab === 'calendar' ? "border-b-2 border-amber-500 text-amber-500 px-6 py-3 text-sm font-bold tracking-wider uppercase whitespace-nowrap" : "border-b-2 border-transparent text-slate-400 hover:text-white px-6 py-3 text-sm font-bold tracking-wider uppercase whitespace-nowrap";
+            document.getElementById('admin-tab-btn-services').className = subtab === 'services' ? "border-b-2 border-amber-500 text-amber-500 px-6 py-3 text-sm font-bold tracking-wider uppercase whitespace-nowrap" : "border-b-2 border-transparent text-slate-400 hover:text-white px-6 py-3 text-sm font-bold tracking-wider uppercase whitespace-nowrap";
+            document.getElementById('admin-tab-btn-content').className = subtab === 'content' ? "border-b-2 border-amber-500 text-amber-500 px-6 py-3 text-sm font-bold tracking-wider uppercase whitespace-nowrap" : "border-b-2 border-transparent text-slate-400 hover:text-white px-6 py-3 text-sm font-bold tracking-wider uppercase whitespace-nowrap";
+
+            // Panels
+            document.getElementById('admin-subtab-calendar').className = subtab === 'calendar' ? 'space-y-6' : 'hidden';
+            document.getElementById('admin-subtab-services').className = subtab === 'services' ? 'space-y-6' : 'hidden';
+            document.getElementById('admin-subtab-content').className = subtab === 'content' ? 'space-y-6' : 'hidden';
+
+            renderAdminUIPieces();
+        }
+
+        function renderAdminUIPieces() {
+            if (!isAdminLoggedIn) return;
+
+            if (adminActiveSubTab === 'calendar') {
+                renderAdminCalendarPanel();
+                renderAdminBookingTimeline();
+                renderWeeklyStatsBreakdown();
+            } else if (adminActiveSubTab === 'services') {
+                renderAdminServicesCatalogTable();
+            } else if (adminActiveSubTab === 'content') {
+                renderAdminShopDetailsEditor();
+            }
+        }
+
+        // Render admin visual grid calendar
+        function renderAdminCalendarPanel() {
+            document.getElementById('admin-calendar-month-label').innerText = `${MONTH_NAMES[adminSelectedMonth]} ${adminSelectedYear}`;
+            document.getElementById('admin-selected-date-badge').innerText = adminSelectedDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            const grid = document.getElementById('admin-calendar-days-grid');
+            grid.innerHTML = '';
+
+            const days = getDaysInMonth(adminSelectedMonth, adminSelectedYear);
+            const todayStr = getYYYYMMDD(new Date());
+
+            days.forEach(d => {
+                if (!d.dayNum) {
+                    grid.innerHTML += `<div></div>`;
+                    return;
+                }
+
+                const dayStr = getYYYYMMDD(d.dateObj);
+                const isSelected = getYYYYMMDD(adminSelectedDate) === dayStr;
+                
+                // Count bookings on this day to show small badge indicator
+                const countOnDay = appBookings.filter(b => b.date === dayStr && b.status !== 'Cancelled').length;
+
+                let btnStyle = "text-slate-300 hover:bg-slate-800";
+                if (isSelected) {
+                    btnStyle = "bg-amber-500 text-slate-950 font-bold";
+                } else if (countOnDay > 0) {
+                    btnStyle = "bg-slate-900 border border-slate-800 text-amber-500 font-semibold";
+                }
+
+                grid.innerHTML += `
+                    <button type="button" onclick="selectAdminCalendarDate('${dayStr}')" 
+                            class="p-2 rounded-lg flex flex-col items-center justify-center relative transition-all ${btnStyle}">
+                        <span>${d.dayNum}</span>
+                        ${countOnDay > 0 ? `<span class="absolute bottom-0.5 w-1 h-1 rounded-full ${isSelected ? 'bg-slate-950' : 'bg-amber-500'}"></span>` : ''}
+                    </button>
+                `;
+            });
+        }
+
+        window.changeAdminMonth = function(dir) {
+            adminSelectedMonth += dir;
+            if (adminSelectedMonth < 0) {
+                adminSelectedMonth = 11;
+                adminSelectedYear--;
+            } else if (adminSelectedMonth > 11) {
+                adminSelectedMonth = 0;
+                adminSelectedYear++;
+            }
+            renderAdminCalendarPanel();
+        }
+
+        window.selectAdminCalendarDate = function(dateStr) {
+            adminSelectedDate = new Date(dateStr);
+            renderAdminCalendarPanel();
+            renderAdminBookingTimeline();
+        }
+
+        // Render stats widget for weekly appointments count (rolling 7 days from selected date)
+        function renderWeeklyStatsBreakdown() {
+            const container = document.getElementById('weekly-overview-container');
+            container.innerHTML = '';
+
+            // Generate next 7 days list starting from adminSelectedDate
+            const baseDate = new Date(adminSelectedDate);
+            baseDate.setDate(baseDate.getDate() - baseDate.getDay()); // Start with Sunday of current week
+
+            for (let i = 0; i < 7; i++) {
+                const loopDate = new Date(baseDate);
+                loopDate.setDate(baseDate.getDate() + i);
+
+                const dayStr = getYYYYMMDD(loopDate);
+                const dayLabel = loopDate.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
+                
+                // Bookings on this day
+                const dayBookings = appBookings.filter(b => b.date === dayStr);
+                const confirmedCount = dayBookings.filter(b => b.status === 'Confirmed' || b.status === 'Completed').length;
+                const totalCount = dayBookings.length;
+
+                // Percent for progress bar
+                const percent = Math.min(100, totalCount * 12); // arbitrary progress mapping
+
+                container.innerHTML += `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="font-medium ${getYYYYMMDD(new Date()) === dayStr ? 'text-amber-400 font-bold' : 'text-slate-400'}">${dayLabel}</span>
+                            <span class="text-slate-500">${confirmedCount} Confirmed / ${totalCount} Total</span>
+                        </div>
+                        <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                            <div class="bg-amber-500 h-full rounded-full" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Render detailed appointments list
+        function renderAdminBookingTimeline() {
+            const listContainer = document.getElementById('admin-bookings-timeline-list');
+            listContainer.innerHTML = '';
+
+            const dateStr = getYYYYMMDD(adminSelectedDate);
+            const dateLabel = adminSelectedDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+            
+            document.getElementById('admin-bookings-title').innerText = `Appointments: ${dateLabel}`;
+
+            // Filter bookings for this selected date
+            const dayBookings = appBookings.filter(b => b.date === dateStr);
+            
+            // Sort bookings chronologically by time slot
+            dayBookings.sort((a,b) => {
+                const indexA = MASTER_TIME_SLOTS.indexOf(a.time);
+                const indexB = MASTER_TIME_SLOTS.indexOf(b.time);
+                return indexA - indexB;
+            });
+
+            document.getElementById('admin-booking-count-badge').innerText = `${dayBookings.length} Appointment${dayBookings.length === 1 ? '' : 's'}`;
+
+            if (dayBookings.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-12 bg-slate-950/40 rounded-xl border border-dashed border-slate-800">
+                        <svg class="w-12 h-12 text-slate-700 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <p class="text-slate-500 text-sm">No scheduled appointments for this date.</p>
+                        <button onclick="openManualBookingModal()" class="text-amber-500 hover:underline text-xs mt-2 font-bold">+ Book Walk-in / Call-in</button>
+                    </div>
+                `;
+                return;
+            }
+
+            dayBookings.forEach(b => {
+                let statusBadgeStyle = "bg-yellow-500/10 text-yellow-500 border-yellow-500/20";
+                if (b.status === 'Confirmed') statusBadgeStyle = "bg-green-500/10 text-green-400 border-green-500/20";
+                if (b.status === 'Completed') statusBadgeStyle = "bg-blue-500/10 text-blue-400 border-blue-500/20";
+                if (b.status === 'Cancelled') statusBadgeStyle = "bg-red-500/10 text-red-400 border-red-500/20";
+
+                listContainer.innerHTML += `
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col md:flex-row justify-between gap-4 hover:border-slate-700 transition-all">
+                        <div class="flex items-start gap-4">
+                            <!-- Time Slot badge -->
+                            <div class="bg-amber-500 text-slate-950 font-black px-3 py-2 rounded-lg text-center min-w-[75px] self-start">
+                                <span class="text-sm block tracking-tighter">${b.time}</span>
+                            </div>
+                            
+                            <!-- Client Details -->
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-bold text-white text-base">${escapeHtml(b.customerName)}</h4>
+                                    <span class="border px-2 py-0.5 text-[10px] font-bold rounded-full uppercase ${statusBadgeStyle}">${b.status}</span>
+                                </div>
+                                <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                    <a href="tel:${b.customerPhone}" class="hover:underline">${b.customerPhone}</a>
+                                </p>
+                                <p class="text-xs text-slate-300">
+                                    <span class="font-bold text-amber-500">Service:</span> ${escapeHtml(b.serviceName)} 
+                                    <span class="text-slate-500 mx-1">•</span> 
+                                    <span class="font-bold text-slate-400">Barber:</span> ${b.barber}
+                                </p>
+                                ${b.notes ? `<p class="text-xs italic text-slate-400 mt-1.5 bg-slate-900/60 p-2 rounded border border-slate-800">"${escapeHtml(b.notes)}"</p>` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Status Action Controls -->
+                        <div class="flex items-center gap-1.5 self-end md:self-center">
+                            ${b.status === 'Pending' ? `
+                                <button onclick="updateBookingStatus('${b.id}', 'Confirmed')" class="bg-green-600 hover:bg-green-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs transition-all">
+                                    Approve
+                                </button>
+                            ` : ''}
+                            ${b.status !== 'Completed' && b.status !== 'Cancelled' ? `
+                                <button onclick="updateBookingStatus('${b.id}', 'Completed')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs transition-all">
+                                    Completed
+                                </button>
+                            ` : ''}
+                            ${b.status !== 'Cancelled' ? `
+                                <button onclick="updateBookingStatus('${b.id}', 'Cancelled')" class="border border-red-900 hover:border-red-600 text-red-500 hover:bg-red-500/10 font-bold py-1.5 px-3 rounded-lg text-xs transition-all">
+                                    Cancel
+                                </button>
+                            ` : ''}
+                            <button onclick="deleteBookingItem('${b.id}')" class="text-slate-500 hover:text-white p-1.5" title="Delete record permanently">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        window.updateBookingStatus = async function(bookingId, newStatus) {
+            const booking = appBookings.find(b => b.id === bookingId);
+            if (!booking) return;
+
+            booking.status = newStatus;
+            await persistCollectionItem('bookings', bookingId, booking);
+            showToast(`Appointment status changed to ${newStatus}`, "success");
+            await loadAllData();
+        }
+
+        window.deleteBookingItem = async function(bookingId) {
+            if (confirm("Are you sure you want to completely delete this booking record from history?")) {
+                await removeCollectionItem('bookings', bookingId);
+                showToast("Booking deleted", "info");
+                await loadAllData();
+            }
+        }
+
+        // ----------------- MANUAL CALENDAR BOOKING INSIDE ADMIN -----------------
+        window.openManualBookingModal = function() {
+            // Populate services dropdown
+            const serviceSelect = document.getElementById('manual-service-select');
+            serviceSelect.innerHTML = '';
+            appServices.forEach(s => {
+                serviceSelect.innerHTML += `<option value="${s.id}">${escapeHtml(s.name)} (£${s.price})</option>`;
+            });
+
+            // Default date is currently chosen admin calendar date
+            document.getElementById('manual-booking-date').value = getYYYYMMDD(adminSelectedDate);
+
+            // Populate times dropdown
+            const timeSelect = document.getElementById('manual-booking-time');
+            timeSelect.innerHTML = '';
+            MASTER_TIME_SLOTS.forEach(slot => {
+                timeSelect.innerHTML += `<option value="${slot}">${slot}</option>`;
+            });
+
+            document.getElementById('manual-booking-modal').classList.remove('hidden');
+        }
+
+        window.closeManualBookingModal = function() {
+            document.getElementById('manual-booking-modal').classList.add('hidden');
+        }
+
+        window.saveManualBooking = async function() {
+            const srvId = document.getElementById('manual-service-select').value;
+            const bDate = document.getElementById('manual-booking-date').value;
+            const barber = document.getElementById('manual-booking-barber').value;
+            const time = document.getElementById('manual-booking-time').value;
+            const status = document.getElementById('manual-booking-status').value;
+            const cName = document.getElementById('manual-customer-name').value.trim() || "Walk-In Client";
+            const cPhone = document.getElementById('manual-customer-phone').value.trim() || "00000000000";
+
+            if (!bDate) {
+                showToast("Please choose a date first.", "error");
+                return;
+            }
+
+            const serviceObj = appServices.find(s => s.id === srvId);
+            const bookingId = 'b-' + Math.random().toString(36).substring(2, 9);
+
+            const data = {
+                id: bookingId,
+                customerName: cName,
+                customerPhone: cPhone,
+                serviceId: srvId,
+                serviceName: serviceObj.name,
+                date: bDate,
+                time: time,
+                barber: barber,
+                status: status,
+                notes: "Booked manually in Admin Dashboard",
+                timestamp: Date.now()
+            };
+
+            await persistCollectionItem('bookings', bookingId, data);
+            
+            // Clean up
+            document.getElementById('manual-customer-name').value = '';
+            document.getElementById('manual-customer-phone').value = '';
+            closeManualBookingModal();
+            showToast("Manual booking logged successfully", "success");
+            
+            // Reload
+            await loadAllData();
+        }
+
+        // ----------------- ADMIN SERVICES CATALOG SECTION -----------------
+        function renderAdminServicesCatalogTable() {
+            const tbody = document.getElementById('admin-services-table-body');
+            tbody.innerHTML = '';
+
+            appServices.forEach(s => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-4 font-bold text-white">${escapeHtml(s.name)}</td>
+                        <td class="p-4">${s.duration} mins</td>
+                        <td class="p-4 font-bold text-amber-500">£${parseFloat(s.price).toFixed(2)}</td>
+                        <td class="p-4 text-right space-x-1">
+                            <button onclick="openEditServiceModal('${s.id}')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-1.5 px-3 rounded-lg text-xs">
+                                Edit
+                            </button>
+                            <button onclick="deleteServiceItem('${s.id}')" class="bg-red-950/40 hover:bg-red-900 border border-red-900 text-red-400 py-1.5 px-3 rounded-lg text-xs">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        window.openAddServiceModal = function() {
+            document.getElementById('service-modal-title').innerText = "Add New Service";
+            document.getElementById('service-modal-id').value = "";
+            document.getElementById('service-modal-name').value = "";
+            document.getElementById('service-modal-price').value = "";
+            document.getElementById('service-modal-duration').value = "15";
+            document.getElementById('service-modal').classList.remove('hidden');
+        }
+
+        window.openEditServiceModal = function(id) {
+            const s = appServices.find(srv => srv.id === id);
+            if (!s) return;
+
+            document.getElementById('service-modal-title').innerText = "Edit Service";
+            document.getElementById('service-modal-id').value = s.id;
+            document.getElementById('service-modal-name').value = s.name;
+            document.getElementById('service-modal-price').value = s.price;
+            document.getElementById('service-modal-duration').value = s.duration || "15";
+            document.getElementById('service-modal').classList.remove('hidden');
+        }
+
+        window.closeServiceModal = function() {
+            document.getElementById('service-modal').classList.add('hidden');
+        }
+
+        window.saveServiceItem = async function() {
+            const id = document.getElementById('service-modal-id').value;
+            const name = document.getElementById('service-modal-name').value.trim();
+            const price = parseFloat(document.getElementById('service-modal-price').value);
+            const duration = parseInt(document.getElementById('service-modal-duration').value);
+
+            if (!name || isNaN(price)) {
+                showToast("Please fill out service name and pricing fields.", "error");
+                return;
+            }
+
+            const serviceId = id || 'srv-' + Math.random().toString(36).substring(2, 9);
+            const item = {
+                id: serviceId,
+                name: name,
+                price: price,
+                duration: duration || 15
+            };
+
+            await persistCollectionItem('services', serviceId, item);
+            closeServiceModal();
+            showToast("Service catalog updated", "success");
+            await loadAllData();
+        }
+
+        window.deleteServiceItem = async function(id) {
+            if (confirm("Are you sure you want to delete this service? It will no longer be bookable on the client side.")) {
+                await removeCollectionItem('services', id);
+                showToast("Service deleted", "info");
+                await loadAllData();
+            }
+        }
+
+        // ----------------- ADMIN SHOP DETAIL / PHOTOS CONFIGURATION -----------------
+        function renderAdminShopDetailsEditor() {
+            document.getElementById('admin-edit-subtitle').value = appShopConfig.subtitle || '';
+            document.getElementById('admin-edit-hours').value = appShopConfig.hours || '10:00 AM - 07:00 PM';
+            document.getElementById('admin-edit-hero-img').value = appShopConfig.heroImg || '';
+
+            // Render current pictures inside editor
+            const container = document.getElementById('admin-gallery-list');
+            container.innerHTML = '';
+            
+            const list = appShopConfig.gallery || [];
+            list.forEach((img, index) => {
+                container.innerHTML += `
+                    <div class="flex items-center justify-between bg-slate-900 p-2 rounded-lg border border-slate-800">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <img src="${img}" class="w-10 h-10 object-cover rounded" onerror="this.src='https://placehold.co/100x100'">
+                            <span class="text-xs text-slate-400 truncate max-w-xs">${img}</span>
+                        </div>
+                        <button onclick="removeGalleryPhoto(${index})" class="text-red-500 hover:text-red-400 p-1">
+                            &times;
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        window.saveShopProfileDetails = async function() {
+            const subtitle = document.getElementById('admin-edit-subtitle').value.trim();
+            const hours = document.getElementById('admin-edit-hours').value.trim();
+            const heroImg = document.getElementById('admin-edit-hero-img').value.trim();
+
+            appShopConfig.subtitle = subtitle;
+            appShopConfig.hours = hours;
+            appShopConfig.heroImg = heroImg;
+
+            await saveSettings(appShopConfig);
+            showToast("Homepage profiles updated successfully", "success");
+            await loadAllData();
+        }
+
+        window.addGalleryPhoto = async function() {
+            const urlInput = document.getElementById('admin-gallery-new-url');
+            const url = urlInput.value.trim();
+            if (!url) {
+                showToast("Please provide a valid direct image URL.", "error");
+                return;
+            }
+
+            if (!appShopConfig.gallery) {
+                appShopConfig.gallery = [];
+            }
+            appShopConfig.gallery.push(url);
+            
+            await saveSettings(appShopConfig);
+            urlInput.value = '';
+            showToast("Image added to catalog", "success");
+            await loadAllData();
+        }
+
+        window.removeGalleryPhoto = async function(index) {
+            if (confirm("Remove photo from gallery?")) {
+                appShopConfig.gallery.splice(index, 1);
+                await saveSettings(appShopConfig);
+                showToast("Image removed", "info");
+                await loadAllData();
+            }
+        }
+
+        // ----------------- GENERAL INTERFACE CONTROLLER -----------------
+        window.switchTab = function(tabName) {
+            currentTab = tabName;
+
+            // Hide all main section tabs
+            document.querySelectorAll('.view-tab').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            // Show current section tab
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        window.openAdminModal = function() {
+            if (isAdminLoggedIn) {
+                switchTab('admin');
+            } else {
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+            }
+        }
+
+        window.closeAdminModal = function() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        window.verifyAdminPIN = function() {
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            // PIN is 1234 or "ayaan" for testing
+            if (pin === '1234' || pin.toLowerCase() === 'ayaan') {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-pin-input').value = '';
+                closeAdminModal();
+                switchTab('admin');
+                renderAdminUIPieces();
+                showToast("Access Granted. Welcome back!", "success");
+            } else {
+                showToast("Invalid passcode. Access Denied.", "error");
+            }
+        }
+
+        window.logoutAdmin = function() {
+            isAdminLoggedIn = false;
+            switchTab('home');
+            showToast("Logged out of Admin Portal", "info");
+        }
+
+        // Helper to output styled temporary toast messages (Avoid using native browser alert)
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let colorStyle = "bg-slate-900 border-green-500/30 text-green-400";
+            if (type === "error") colorStyle = "bg-slate-900 border-red-500/30 text-red-400";
+            if (type === "info") colorStyle = "bg-slate-900 border-blue-500/30 text-blue-400";
+
+            toast.className = `p-4 rounded-xl border ${colorStyle} shadow-xl text-sm font-semibold pointer-events-auto transform translate-y-2 opacity-0 transition-all duration-300 flex items-center gap-2 min-w-[280px]`;
+            
+            // Icon element
+            const icon = type === 'error' 
+                ? `<svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`
+                : `<svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+
+            toast.innerHTML = `${icon}<span>${message}</span>`;
+            container.appendChild(toast);
+
+            // Trigger Animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Automatic removal
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+
+        // General helper to secure strings and prevent XSS
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Initialize App on Page load
+        window.onload = async function() {
+            await initStorageEngine();
+        }
+
+    </script>
+</body>
+</html>
